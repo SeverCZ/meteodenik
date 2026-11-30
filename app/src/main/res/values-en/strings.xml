@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Weather Diary</string>
-    <string name="title_activity_detail_mesta">City Detail</string>
     <string name="otevri_detail">Open city details</string>
     <string name="mesto_nezname">Unknown city</string>
     <string name="sdilet_zaznam">Share record</string>
@@ -38,4 +37,5 @@
     <string name="mesto_teplota">%1$.1f °C</string>
     <string name="mesto_teplota_neznama">Temperature is not known yet</string>
     <string name="mesto_avatar_popis">City marker</string>
+    <string name="zpet">Back</string>
 </resources>
