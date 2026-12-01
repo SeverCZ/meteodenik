@@ -26,12 +26,7 @@ fun DetailObrazovka(
     Scaffold { insety ->
         Column(modifier = Modifier.padding(insety).padding(16.dp)) {
             Text(
-                text = when {
-                    mesto == null -> stringResource(R.string.mesto_nezname)
-                    mesto.teplotaC == null -> "${mesto.nazev}: " +
-                        stringResource(R.string.mesto_teplota_neznama)
-                    else -> stringResource(R.string.detail_souhrn, mesto.nazev, mesto.teplotaC)
-                }
+                text = mesto?.nazev ?: stringResource(R.string.mesto_nezname)
             )
             Button(onClick = onZpet) {
                 Text(text = stringResource(R.string.zpet))

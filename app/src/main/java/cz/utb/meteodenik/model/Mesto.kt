@@ -1,7 +1,9 @@
 package cz.utb.meteodenik.model
 
+// Od lekce 11 město nese souřadnice; teplotu dodává API (MeteoZaznam).
 data class Mesto(
     val id: Int,
     val nazev: String,
-    val teplotaC: Double? // null = teplotu ještě neznáme, doplní ji API v lekci 11
+    val sirka: Double,
+    val delka: Double
 )
