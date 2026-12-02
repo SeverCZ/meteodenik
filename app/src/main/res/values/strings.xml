@@ -5,7 +5,6 @@
     <string name="mesto_nezname">Neznámé město</string>
     <string name="sdilet_zaznam">Sdílet záznam</string>
     <string name="sdileny_text">%1$s: %2$.1f °C — zapsáno v MeteoDeníku</string>
-    <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
     <string name="poloha_zjistit">Zjistit moji polohu</string>
     <string name="zapsat_zaznam">Zapsat záznam</string>
@@ -50,4 +49,10 @@
     <string name="chyba_jina_site">Spojení se nepovedlo dokončit.</string>
     <string name="akce_zkusit_znovu">Zkusit znovu</string>
     <string name="akce_obnovit">Obnovit</string>
+    <!-- Lekce 12 – jednotka teploty (DataStore) -->
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+    <string name="jednotka_celsius" translatable="false">°C</string>
+    <string name="jednotka_fahrenheit" translatable="false">°F</string>
+    <string name="prepnout_na_celsius">Na °C</string>
+    <string name="prepnout_na_fahrenheit">Na °F</string>
 </resources>

@@ -1,66 +1,58 @@
 package cz.utb.meteodenik.ui.mesta
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import cz.utb.meteodenik.data.DuvodSelhani
-import cz.utb.meteodenik.data.MestaZdroj
 import cz.utb.meteodenik.data.MeteoRepository
-import cz.utb.meteodenik.data.Repozitare
-import cz.utb.meteodenik.data.VysledekSite
+import cz.utb.meteodenik.data.nastaveni.Jednotka
+import cz.utb.meteodenik.data.nastaveni.Nastaveni
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-private const val KLIC_VYBRANE_MESTO = "vybraneMestoId"
-
-class MestaViewModel(
-    private val savedStateHandle: SavedStateHandle
+@HiltViewModel
+class MestaViewModel @Inject constructor(
+    private val repository: MeteoRepository,
+    private val nastaveni: Nastaveni
 ) : ViewModel() {
 
-    // Dočasně přes globální objekt; v lekci 12 přijde injekcí do konstruktoru.
-    private val repository: MeteoRepository = Repozitare.meteo
-
-    private val _uiState = MutableStateFlow(
-        MestaUiState(
-            mesta = vychoziMesta(),
-            vybraneMestoId = savedStateHandle.get<Int>(KLIC_VYBRANE_MESTO)
-        )
-    )
+    private val _uiState = MutableStateFlow(MestaUiState())
     val uiState: StateFlow<MestaUiState> = _uiState.asStateFlow()
 
     init {
-        obnov()
+        // Data z Room + jednotka z DataStore → jeden stav. Při každé změně DB se seznam překreslí sám.
+        viewModelScope.launch {
+            combine(repository.sleduj(), nastaveni.jednotka) { mesta, jednotka -> mesta to jednotka }
+                .collect { (mesta, jednotka) ->
+                    _uiState.update { it.copy(mesta = mesta, jednotka = jednotka) }
+                }
+        }
+        obnovPocasi()
     }
 
-    fun vyberMesto(id: Int) {
-        savedStateHandle[KLIC_VYBRANE_MESTO] = id
-        _uiState.update { it.copy(vybraneMestoId = id) }
-    }
-
-    fun obnov(vynutit: Boolean = false) {
+    fun obnovPocasi() {
         viewModelScope.launch {
             _uiState.update { it.copy(nacitaSe = true, chyba = null) }
             try {
-                var prvniChyba: DuvodSelhani? = null
-                val nove = _uiState.value.mesta.map { radek ->
-                    when (val vysledek = repository.aktualniPocasi(radek.mesto, vynutit)) {
-                        is VysledekSite.Uspech -> radek.copy(pocasi = vysledek.data)
-                        is VysledekSite.Selhani -> {
-                            if (prvniChyba == null) prvniChyba = vysledek.duvod
-                            radek                    // starou teplotu ponecháme
-                        }
-                    }
-                }
-                _uiState.update { it.copy(mesta = nove, chyba = prvniChyba) }
+                val chyba = repository.obnov()
+                _uiState.update { it.copy(chyba = chyba) }   // stará data v DB zůstávají
             } finally {
                 _uiState.update { it.copy(nacitaSe = false) }
             }
         }
     }
 
-    private fun vychoziMesta(): List<MestoSPocasim> =
-        MestaZdroj.mesta.value.map { MestoSPocasim(mesto = it) }
+    fun prepniJednotku() {
+        viewModelScope.launch {
+            val nova = when (_uiState.value.jednotka) {
+                Jednotka.CELSIUS -> Jednotka.FAHRENHEIT
+                Jednotka.FAHRENHEIT -> Jednotka.CELSIUS
+            }
+            nastaveni.nastavJednotku(nova)
+        }
+    }
 }

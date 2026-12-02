@@ -1,6 +1,5 @@
 package cz.utb.meteodenik.ui.mesta
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.data.nastaveni.Jednotka
+import cz.utb.meteodenik.model.MestoSPocasim
 
 // Bezstavový obsah: dostane hotový stav a lambdy, ViewModel nezná.
 @Composable
@@ -67,7 +68,7 @@ fun SeznamMestObsah(
             items(items = stav.mesta, key = { radek -> radek.mesto.id }) { radek ->
                 MestoKarta(
                     radek = radek,
-                    vybrane = radek.mesto.id == stav.vybraneMestoId,
+                    jednotka = stav.jednotka,
                     modifier = Modifier.clickable { onMestoKliknuto(radek.mesto.id) }
                 )
             }
@@ -78,13 +79,10 @@ fun SeznamMestObsah(
 @Composable
 fun MestoKarta(
     radek: MestoSPocasim,
-    modifier: Modifier = Modifier,
-    vybrane: Boolean = false
+    jednotka: Jednotka,
+    modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        border = if (vybrane) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null
-    ) {
+    Card(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -96,11 +94,26 @@ fun MestoKarta(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-            Text(
-                text = radek.pocasi?.let { stringResource(R.string.teplota_format, it.teplotaC) }
-                    ?: "–",
-                style = MaterialTheme.typography.titleMedium
-            )
+            Teplota(teplotaC = radek.pocasi?.teplotaC, jednotka = jednotka)
         }
     }
+}
+
+// Převod jen pro zobrazení – v DB i v modelu je teplota vždy ve °C.
+@Composable
+fun Teplota(
+    teplotaC: Double?,
+    jednotka: Jednotka,
+    modifier: Modifier = Modifier
+) {
+    val text = if (teplotaC == null) {
+        "–"
+    } else {
+        val (hodnota, znacka) = when (jednotka) {
+            Jednotka.CELSIUS -> teplotaC to R.string.jednotka_celsius
+            Jednotka.FAHRENHEIT -> (teplotaC * 9.0 / 5.0 + 32.0) to R.string.jednotka_fahrenheit
+        }
+        stringResource(R.string.teplota_s_jednotkou, hodnota, stringResource(znacka))
+    }
+    Text(text = text, style = MaterialTheme.typography.titleMedium, modifier = modifier)
 }

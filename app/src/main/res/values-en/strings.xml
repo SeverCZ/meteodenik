@@ -5,7 +5,6 @@
     <string name="mesto_nezname">Unknown city</string>
     <string name="sdilet_zaznam">Share record</string>
     <string name="sdileny_text">%1$s: %2$.1f °C — recorded in Weather Diary</string>
-    <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Temperature is not available</string>
 
     <string name="poloha_zjistit">Find my location</string>
@@ -49,4 +48,8 @@
     <string name="chyba_jina_site">The connection could not be completed.</string>
     <string name="akce_zkusit_znovu">Try again</string>
     <string name="akce_obnovit">Refresh</string>
+    <!-- Lekce 12 – jednotka teploty (DataStore) -->
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+    <string name="prepnout_na_celsius">To °C</string>
+    <string name="prepnout_na_fahrenheit">To °F</string>
 </resources>

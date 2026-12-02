@@ -1,17 +1,12 @@
 package cz.utb.meteodenik.ui.mesta
 
 import cz.utb.meteodenik.data.DuvodSelhani
-import cz.utb.meteodenik.model.Mesto
-import cz.utb.meteodenik.model.MeteoZaznam
-
-data class MestoSPocasim(
-    val mesto: Mesto,
-    val pocasi: MeteoZaznam? = null        // null = zatím nestaženo
-)
+import cz.utb.meteodenik.data.nastaveni.Jednotka
+import cz.utb.meteodenik.model.MestoSPocasim
 
 data class MestaUiState(
     val mesta: List<MestoSPocasim> = emptyList(),
-    val vybraneMestoId: Int? = null,
+    val jednotka: Jednotka = Jednotka.CELSIUS,
     val nacitaSe: Boolean = false,
     val chyba: DuvodSelhani? = null        // důvod, ne hotový text – text vybere UI
 )
