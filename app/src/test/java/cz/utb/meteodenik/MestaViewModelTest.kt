@@ -34,7 +34,7 @@ class MestaViewModelTest {
     @Test
     fun uspesnaObnova_zobraziMestaBezChyby() = runTest {
         val repo = FakeMeteoRepository(listOf(zlin))
-        val vm = MestaViewModel(repo, FakeNastaveni())
+        val vm = MestaViewModel(repo, FakeNastaveni(), FakePlanovac())
 
         val stav = vm.uiState.value
         assertEquals(listOf(zlin), stav.mesta)
@@ -48,7 +48,7 @@ class MestaViewModelTest {
         val repo = FakeMeteoRepository(listOf(zlin)).apply {
             vysledekObnovy = DuvodSelhani.BEZ_PRIPOJENI
         }
-        val vm = MestaViewModel(repo, FakeNastaveni())
+        val vm = MestaViewModel(repo, FakeNastaveni(), FakePlanovac())
 
         val stav = vm.uiState.value
         assertEquals(listOf(zlin), stav.mesta)          // ne prázdná obrazovka
@@ -59,7 +59,7 @@ class MestaViewModelTest {
     @Test
     fun zmenaVDatabazi_seProjeviBezObnovy() = runTest {
         val repo = FakeMeteoRepository(listOf(zlin))
-        val vm = MestaViewModel(repo, FakeNastaveni())
+        val vm = MestaViewModel(repo, FakeNastaveni(), FakePlanovac())
 
         repo.pridejMesto(NalezeneMesto("Brno", null, null, 49.1952, 16.6080))
 
@@ -70,7 +70,7 @@ class MestaViewModelTest {
     @Test
     fun prepnutiJednotky_seUlozi() = runTest {
         val nastaveni = FakeNastaveni()
-        val vm = MestaViewModel(FakeMeteoRepository(), nastaveni)
+        val vm = MestaViewModel(FakeMeteoRepository(), nastaveni, FakePlanovac())
 
         vm.prepniJednotku()
 

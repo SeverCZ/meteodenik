@@ -52,4 +52,7 @@
     <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
     <string name="prepnout_na_celsius">To °C</string>
     <string name="prepnout_na_fahrenheit">To °F</string>
+    <!-- Lekce 09 – práce na pozadí -->
+    <string name="akce_na_pozadi">Update now</string>
+    <string name="akce_planovat">Schedule update</string>
 </resources>

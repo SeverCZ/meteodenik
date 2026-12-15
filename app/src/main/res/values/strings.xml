@@ -55,4 +55,7 @@
     <string name="jednotka_fahrenheit" translatable="false">°F</string>
     <string name="prepnout_na_celsius">Na °C</string>
     <string name="prepnout_na_fahrenheit">Na °F</string>
+    <!-- Lekce 09 – práce na pozadí -->
+    <string name="akce_na_pozadi">Aktualizovat hned</string>
+    <string name="akce_planovat">Naplánovat aktualizaci</string>
 </resources>

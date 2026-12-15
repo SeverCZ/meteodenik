@@ -10,6 +10,7 @@ import cz.utb.meteodenik.data.remote.toDomain
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.MestoSPocasim
 import cz.utb.meteodenik.model.NalezeneMesto
+import android.util.Log
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -27,6 +28,9 @@ class MeteoRepositoryImpl @Inject constructor(
         dao.sledujMesto(id).map { it?.toDomain() }
 
     override suspend fun obnov(): DuvodSelhani? {
+        // Room i Retrofit suspend funkce jsou main-safe: samy přepnou na svůj pool vláken.
+        // Kdybychom tu volali Thread.sleep()/blokující I/O, museli bychom obalit withContext(Dispatchers.IO).
+        Log.d("Vlakna", "Repository.obnov() běží na: ${Thread.currentThread().name}")
         // DOČASNĚ: dokud nemáme obrazovku hledání, ať prázdná DB není prázdná obrazovka.
         if (dao.pocetMest() == 0) {
             dao.ulozMesto(MestoEntity(nazev = "Zlín", sirka = 49.2265, delka = 17.6707))
