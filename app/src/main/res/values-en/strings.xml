@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weather Diary</string>
+    <string name="otevri_detail">Open city details</string>
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="sdilet_zaznam">Share record</string>
+    <string name="sdileny_text">%1$s: %2$.1f °C — recorded in Weather Diary</string>
+    <string name="teplota_chybi">Temperature is not available</string>
+
+    <string name="poloha_zjistit">Find my location</string>
+    <string name="zapsat_zaznam">Add record</string>
+    <string name="detail_souhrn">%1$s is currently %2$.1f °C</string>
+
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">My cities — %d record</item>
+        <item quantity="other">My cities — %d records</item>
+    </plurals>
+
+    <string name="poloha_odmitnuta">Location permission was denied.</string>
+    <string name="poloha_titulek">Location permission</string>
+    <string name="poloha_vysvetleni">Weather Diary needs your approximate location to find the nearest city.</string>
+    <string name="poloha_znovu">Try again</string>
+    <string name="poloha_povolit">Allow</string>
+    <string name="poloha_natrvalo">Location permission is not granted. You can change it in the app settings.</string>
+    <string name="otevrit_nastaveni">Open settings</string>
+    <string name="poloha_povolena">Location permission granted.</string>
+    <string name="nacist_polohu">Get coordinates</string>
+    <string name="souradnice">Coordinates: %1$s</string>
+    <string name="poloha_nedostupna">Location is unavailable.</string>
+    <string name="zrusit">Cancel</string>
+
+    <string name="mesta_titulek">My cities</string>
+    <string name="mesta_prazdno">There are no cities yet. Add your first one.</string>
+    <string name="mesto_pole_label">City name</string>
+    <string name="mesto_pridat">Add</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesto_teplota_neznama">Temperature is not known yet</string>
+    <string name="mesto_avatar_popis">City marker</string>
+    <string name="zpet">Back</string>
+
+    <!-- Lekce 11 – síť -->
+    <string name="chyba_bez_pripojeni">You are not connected to the internet. Check Wi-Fi or mobile data.</string>
+    <string name="chyba_server_neodpovida">The server is not responding. Please try again in a moment.</string>
+    <string name="chyba_prilis_mnoho_dotazu">You have reached the request limit. Try again in a minute.</string>
+    <string name="chyba_pozadavku">Data could not be loaded. Try removing the city and adding it again.</string>
+    <string name="chyba_serveru">The data provider is having problems. Try again later.</string>
+    <string name="chyba_neplatna_odpoved">The server sent an unexpected response. If you are on public Wi-Fi, sign in to it.</string>
+    <string name="chyba_jina_site">The connection could not be completed.</string>
+    <string name="akce_zkusit_znovu">Try again</string>
+    <string name="akce_obnovit">Refresh</string>
+    <!-- Lekce 12 – jednotka teploty (DataStore) -->
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+    <string name="prepnout_na_celsius">To °C</string>
+    <string name="prepnout_na_fahrenheit">To °F</string>
+    <!-- Lekce 09 – práce na pozadí -->
+    <string name="akce_na_pozadi">Update now</string>
+    <string name="akce_planovat">Schedule update</string>
+</resources>
